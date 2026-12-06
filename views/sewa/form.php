@@ -8,7 +8,7 @@
       <option value="">Pilih alat</option>
       <?php foreach ($alat as $a): ?>
       <option value="<?= (int)$a['id'] ?>" data-harga="<?= (int)$a['harga_per_hari'] ?>" <?= $pilih === (int)$a['id'] ? 'selected' : '' ?> <?= ($a['stok'] < 1 || $a['kondisi'] !== 'baik') ? 'disabled' : '' ?>>
-        <?= e($a['nama']) ?> (<?= rupiah($a['harga_per_hari']) ?>/hari, stok <?= (int)$a['stok'] ?>)</option>
+        <?= kode_alat($a['id']) ?> · <?= e($a['nama']) ?> (<?= rupiah($a['harga_per_hari']) ?>/hari, stok <?= (int)$a['stok'] ?>)</option>
       <?php endforeach; ?>
     </select></label>
   <div class="row3">
@@ -17,5 +17,5 @@
     <label>Lama (hari)<input type="number" name="durasi" min="1" max="30" required value="<?= e($item['durasi'] ?? 1) ?>"></label>
   </div>
   <p class="estimasi">Perkiraan total: <b data-total>Rp 0</b></p>
-  <div class="actions"><button class="btn"><?= $item ? 'Simpan perubahan' : ($staff ? 'Catat sewa' : 'Kirim pesanan') ?></button><a class="btn btn-ghost" href="<?= url('sewa') ?>">Batal</a></div>
+  <div class="actions"><button class="btn btn-add"><?= $item ? 'Simpan perubahan' : ($staff ? 'Catat sewa' : 'Kirim pesanan') ?></button><a class="btn btn-ghost" href="<?= url('sewa') ?>">Batal</a></div>
 </form>

@@ -11,7 +11,6 @@ class Controller {
         header('Location: ' . url($c, $a, $q));
         exit;
     }
-    // Penjaga akses: dipanggil di awal setiap action yang butuh login/role tertentu.
     protected function need(array $roles = []): array {
         if (empty($_SESSION['user'])) {
             flash('error', 'Silakan masuk dulu untuk membuka halaman itu.');

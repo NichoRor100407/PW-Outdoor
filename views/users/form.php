@@ -6,5 +6,5 @@
   <label>Role<select name="role" <?= $item && (int)$item['id'] === (int)$user['id'] ? 'disabled' : '' ?>>
     <?php foreach (['admin' => 'Admin', 'kasir' => 'Kasir', 'user' => 'User (penyewa)'] as $k => $l): ?><option value="<?= $k ?>" <?= ($item['role'] ?? 'user') === $k ? 'selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></label>
   <label>Kata sandi<input type="password" name="password" minlength="6" <?= $item ? '' : 'required' ?> autocomplete="new-password"><small><?= $item ? 'Kosongkan jika tidak ingin mengganti' : 'Minimal 6 karakter' ?></small></label>
-  <div class="actions"><button class="btn">Simpan pengguna</button><a class="btn btn-ghost" href="<?= url('users') ?>">Batal</a></div>
+  <div class="actions"><button class="btn btn-add">Simpan pengguna</button><a class="btn btn-ghost" href="<?= url('users') ?>">Batal</a></div>
 </form>

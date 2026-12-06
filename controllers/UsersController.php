@@ -30,7 +30,7 @@ class UsersController extends Controller {
         $id = (int)($_GET['id'] ?? 0); $item = (new User())->find($id);
         if (!$item) { flash('error', 'Pengguna tidak ditemukan.'); $this->redirect('users'); }
         if ($this->isPost()) {
-            if ($id === (int)$me['id']) $_POST['role'] = 'admin'; // admin tidak bisa menurunkan dirinya sendiri
+            if ($id === (int)$me['id']) $_POST['role'] = 'admin';
             $d = $this->input(false);
             try {
                 if ($d['err']) throw new RuntimeException($d['err']);

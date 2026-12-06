@@ -1,13 +1,13 @@
 <?php $staff = $user['role'] !== 'user'; ?>
-<header class="page-head"><h1><?= $staff ? 'Transaksi sewa' : 'Sewa saya' ?></h1><a class="btn" href="<?= url('sewa', 'create') ?>"><?= $staff ? 'Catat sewa baru' : 'Sewa alat' ?></a></header>
+<header class="page-head"><h1><?= $staff ? 'Transaksi sewa' : 'Sewa saya' ?></h1><a class="btn btn-add" href="<?= url('sewa', 'create') ?>"><?= $staff ? 'Catat sewa baru' : 'Sewa alat' ?></a></header>
 <nav class="filters" aria-label="Filter status">
 <?php foreach (['' => 'Semua', 'menunggu' => 'Menunggu', 'dipinjam' => 'Dipinjam', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'] as $k => $l): ?>
   <a class="<?= $status === $k ? 'on' : '' ?>" href="<?= url('sewa', 'index', $k === '' ? [] : ['status' => $k]) ?>"><?= $l ?></a>
 <?php endforeach; ?></nav>
-<?php if (!$rows): ?><div class="empty"><p>Belum ada sewa di sini.</p><a class="btn" href="<?= url('sewa', 'create') ?>">Buat sewa pertama</a></div><?php else: ?>
+<?php if (!$rows): ?><div class="empty"><p>Belum ada sewa di sini.</p><a class="btn btn-add" href="<?= url('sewa', 'create') ?>">Buat sewa pertama</a></div><?php else: ?>
 <div class="table-wrap"><table><thead><tr><th>Penyewa</th><th>Alat</th><th>Mulai</th><th class="num">Hari</th><th class="num">Total</th><th>Status</th><th></th></tr></thead><tbody>
 <?php foreach ($rows as $r): ?>
-<tr><td><?= e($r['penyewa']) ?></td><td><?= e($r['alat']) ?> &times; <?= (int)$r['jumlah'] ?></td><td><?= tanggal($r['tgl_mulai']) ?></td><td class="num"><?= (int)$r['durasi'] ?></td><td class="num"><?= rupiah($r['total']) ?></td>
+<tr><td><?= e($r['penyewa']) ?></td><td><span class="kode"><?= kode_alat($r['alat_id']) ?></span> <?= e($r['alat']) ?> &times; <?= (int)$r['jumlah'] ?></td><td><?= tanggal($r['tgl_mulai']) ?></td><td class="num"><?= (int)$r['durasi'] ?></td><td class="num"><?= rupiah($r['total']) ?></td>
 <td><span class="st st-<?= e($r['status']) ?>"><?= e($r['status']) ?></span></td>
 <td class="act">
 <?php
