@@ -1,5 +1,4 @@
 <?php
-// Front controller: semua request lewat sini, lalu diarahkan ke Controller::act<Aksi>().
 session_start([
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
@@ -21,7 +20,6 @@ $ctrl = new $class();
 $method = 'act' . ucfirst($a);
 if (!method_exists($ctrl, $method)) { http_response_code(404); exit('Halaman tidak ditemukan.'); }
 
-// Semua form POST wajib membawa token CSRF.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
         flash('error', 'Sesi formulir kedaluwarsa. Muat ulang halaman lalu coba lagi.');

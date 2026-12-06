@@ -8,7 +8,6 @@ class SewaController extends Controller {
         $rows = (new Sewa())->all($this->staff($u) ? null : (int)$u['id'], $status);
         $this->view('sewa/index', ['rows' => $rows, 'status' => $status]);
     }
-    // Validasi bersama untuk tambah & ubah. Mengembalikan [alat, jumlah, mulai, durasi] atau pesan error.
     private function cek() {
         $alat = (new Alat())->find((int)$this->post('alat_id'));
         $jumlah = (int)$this->post('jumlah'); $durasi = (int)$this->post('durasi'); $mulai = $this->post('tgl_mulai');

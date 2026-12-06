@@ -27,7 +27,7 @@ class AuthController extends Controller {
             elseif ($pass !== $ulang) $err = 'Kata sandi dan ulangannya tidak sama.';
             elseif ((new User())->byEmail($email)) $err = 'Email itu sudah terdaftar. Silakan masuk.';
             if ($err) { flash('error', $err); $this->redirect('auth', 'register'); }
-            (new User())->create($nama, $email, $pass, 'user'); // pendaftar publik selalu role user
+            (new User())->create($nama, $email, $pass, 'user');
             flash('success', 'Akun dibuat. Silakan masuk.');
             $this->redirect('auth', 'login');
         }

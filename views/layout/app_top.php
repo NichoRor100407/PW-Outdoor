@@ -8,7 +8,7 @@ $now = $_GET['c'] ?? 'dashboard';
 ?><!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Basecamp Rental</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="public/css/style.css"></head><body>
+<link rel="stylesheet" href="public/css/style.css?v=<?= filemtime(BASE_PATH . '/public/css/style.css') ?>"></head><body>
 <div class="shell">
   <aside class="side">
     <p class="brand">Basecamp</p>
@@ -19,8 +19,9 @@ $now = $_GET['c'] ?? 'dashboard';
     </nav>
     <form method="post" action="<?= url('auth', 'logout') ?>" class="side-user">
       <?= csrf() ?>
-      <strong><?= e($user['nama']) ?></strong><span class="role role-<?= e($role) ?>"><?= e($role) ?></span>
-      <button class="btn btn-ghost" type="submit">Keluar</button>
+      <span class="role role-<?= e($role) ?>"><?= e($role) ?></span>
+      <strong><?= e($user['nama']) ?></strong>
+      <button class="btn btn-danger" type="submit">Keluar</button>
     </form>
   </aside>
   <main class="main">

@@ -1,4 +1,4 @@
-<header class="page-head"><h1>Pengguna</h1><a class="btn" href="<?= url('users', 'create') ?>">Tambah pengguna</a></header>
+<header class="page-head"><h1>Pengguna</h1><a class="btn btn-add" href="<?= url('users', 'create') ?>">Tambah pengguna</a></header>
 <div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Terdaftar</th><th></th></tr></thead><tbody>
 <?php foreach ($rows as $r): ?>
 <tr><td><?= e($r['nama']) ?></td><td><?= e($r['email']) ?></td><td><span class="role role-<?= e($r['role']) ?>"><?= e($r['role']) ?></span></td><td><?= tanggal($r['created_at']) ?></td>

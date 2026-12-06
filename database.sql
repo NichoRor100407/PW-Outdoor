@@ -17,6 +17,7 @@ CREATE TABLE alat (
   stok INT NOT NULL DEFAULT 0,
   harga_per_hari INT NOT NULL DEFAULT 0,
   kondisi ENUM('baik','perlu perbaikan') NOT NULL DEFAULT 'baik',
+  foto VARCHAR(150) NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
@@ -36,15 +37,16 @@ CREATE TABLE sewa (
   FOREIGN KEY (alat_id) REFERENCES alat(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- Akun awal: admin@basecamp.test / admin123 , kasir@basecamp.test / kasir123
 INSERT INTO users (nama,email,password,role) VALUES
 ('Admin Basecamp','admin@basecamp.test','$2b$10$gMtRUl/NV90TKJ3XCUUSsuCXTbWyk6H6y4UFVmLVbmv2Wz9QGe4bm','admin'),
 ('Kasir Basecamp','kasir@basecamp.test','$2b$10$qRFKzYWsjjbxcWSHhoEZxeZmE5cRkIzejHiCHmUmP7i/LaMs6WrX.','kasir');
 
-INSERT INTO alat (nama,kategori,stok,harga_per_hari,kondisi) VALUES
-('Tenda Dome 4 Orang','Tenda',6,45000,'baik'),
-('Carrier 60L','Tas',10,25000,'baik'),
-('Kompor Portable','Masak',8,10000,'baik'),
-('Sleeping Bag Polar','Tidur',12,15000,'baik'),
-('Matras Gulung','Tidur',15,5000,'baik'),
-('Headlamp 300 Lumen','Penerangan',9,8000,'baik');
+INSERT INTO alat (nama,kategori,stok,harga_per_hari,kondisi,foto) VALUES
+('Tenda Dome 4 Orang','Tenda',6,45000,'baik','img/seed/tenda.svg'),
+('Carrier 60L','Tas',10,25000,'baik','img/seed/carrier.svg'),
+('Kompor Portable','Masak',8,10000,'baik','img/seed/kompor.svg'),
+('Sleeping Bag Polar','Tidur',12,15000,'baik','img/seed/sleepingbag.svg'),
+('Matras Gulung','Tidur',15,5000,'baik','img/seed/matras.svg'),
+('Headlamp 300 Lumen','Penerangan',9,8000,'baik','img/seed/headlamp.svg');
+
+ALTER TABLE alat ADD COLUMN foto VARCHAR(150) NULL AFTER kondisi;

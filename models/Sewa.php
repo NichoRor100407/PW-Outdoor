@@ -19,7 +19,6 @@ class Sewa {
         db()->prepare('UPDATE sewa SET penyewa=?, alat_id=?, jumlah=?, tgl_mulai=?, durasi=?, total=? WHERE id=?')
             ->execute([$penyewa, $alat['id'], $jumlah, $mulai, $durasi, $alat['harga_per_hari'] * $jumlah * $durasi, $id]);
     }
-    // Perubahan status + stok dalam satu transaksi agar stok tidak melenceng.
     public function ubahStatus(array $s, string $baru): bool {
         $pdo = db(); $pdo->beginTransaction();
         try {
@@ -46,7 +45,6 @@ class Sewa {
             COALESCE(SUM(CASE WHEN status='selesai' AND DATE(tgl_selesai)=CURDATE() THEN total END),0) AS hari_ini
             FROM sewa")->fetch();
     }
-    // Pendapatan = sewa berstatus selesai, dihitung per tanggal pengembalian.
     public function pendapatan(string $mode, string $nilai): array {
         $f = $mode === 'bulan' ? "DATE_FORMAT(s.tgl_selesai,'%Y-%m') = ?" : 'DATE(s.tgl_selesai) = ?';
         $s = db()->prepare(self::BASE . " WHERE s.status='selesai' AND $f ORDER BY s.tgl_selesai");

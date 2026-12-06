@@ -1,6 +1,6 @@
 <header class="page-head"><h1>Halo, <?= e($user['nama']) ?></h1>
-  <?php if ($user['role'] === 'user'): ?><a class="btn" href="<?= url('sewa', 'create') ?>">Sewa alat</a>
-  <?php else: ?><a class="btn" href="<?= url('sewa', 'create') ?>">Catat sewa baru</a><?php endif; ?></header>
+  <?php if ($user['role'] === 'user'): ?><a class="btn btn-add" href="<?= url('sewa', 'create') ?>">Sewa alat</a>
+  <?php else: ?><a class="btn btn-add" href="<?= url('sewa', 'create') ?>">Catat sewa baru</a><?php endif; ?></header>
 <?php if ($user['role'] !== 'user'): ?>
 <div class="facts">
   <div><b><?= (int)$stat['menunggu'] ?></b><span>pesanan menunggu diproses</span></div>
